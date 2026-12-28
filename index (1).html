@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ChatMix — Гід та Інструкція</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #20242e;
+      --surface-hover: #262b38;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #7c5cff;
+      --accent-soft: rgba(124, 92, 255, 0.16);
+      --accent-2: #ff4d8d;
+      --success: #2ecc71;
+      --warning: #ffb020;
+      --danger: #ff5c5c;
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(124, 92, 255, 0.35);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .pill-vip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #c8baff;
+      border: 1px solid rgba(124, 92, 255, 0.32);
+      white-space: nowrap;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 36px 10px 38px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.65;
+      font-size: 14px;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 4px 6px;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .container {
+      padding: 14px 16px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .tabs-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .tabs-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .cat-card:active {
+      transform: scale(0.98);
+      background: var(--surface-hover);
+    }
+
+    .cat-emoji {
+      font-size: 24px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .cat-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+
+    .cat-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topic-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--text);
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .topic-item:active {
+      background: var(--surface-hover);
+    }
+
+    .topic-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .topic-emoji {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .topic-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .topic-tag {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .detail-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .detail-summary {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .steps-list {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    .steps-list li {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .tip-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #e6e0ff;
+      margin-bottom: 14px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    .news-date {
+      font-size: 11px;
+      color: #c8baff;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .news-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 4px 0 6px;
+    }
+
+    .news-body {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .cta-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 21, 28, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-btn.active {
+      color: #fff;
+    }
+
+    .nav-btn span:first-child {
+      font-size: 18px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-badge">C</div>
+        <div>
+          <p class="brand-title">ChatMix Гід</p>
+          <p class="brand-sub">Інтерактивна інструкція по всіх функціях</p>
+        </div>
+      </div>
+      <div class="pill-vip">👑 VIP ×2</div>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" class="search-input" type="text" placeholder="Пошук: квести, кружок, 18+, буст, фільтр..." autocomplete="off" />
+      <button id="searchClear" class="search-clear" aria-label="Очистити">✕</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="viewGuide">
+      <div id="categoryChips" class="tabs-strip"></div>
+      <div id="homeSections">
+        <div class="section-label">Розділи бота</div>
+        <div id="categoryGrid" class="cat-grid"></div>
+        <div class="section-label">Усі варіанти вибору (<span id="totalTopicsCount">0</span>)</div>
+        <div id="allTopicsList" class="topic-list"></div>
+      </div>
+      <div id="categoryTopicsView" class="hidden">
+        <button id="backToCategoriesBtn" class="back-btn">⬅️ Усі розділи</button>
+        <div id="categoryTopicsTitle" class="section-label"></div>
+        <div id="categoryTopicsList" class="topic-list"></div>
+      </div>
+      <div id="searchResultsView" class="hidden">
+        <div class="section-label">Результати пошуку</div>
+        <div id="searchResultsList" class="topic-list"></div>
+      </div>
+      <div id="detailView" class="hidden">
+        <button id="backFromDetailBtn" class="back-btn">⬅️ Назад</button>
+        <div id="detailCard" class="detail-card"></div>
+      </div>
+    </section>
+
+    <section id="viewNews" class="hidden">
+      <div class="section-label">Що нового в ChatMix</div>
+      <div id="newsList"></div>
+    </section>
+
+    <section id="viewFaq" class="hidden">
+      <div class="section-label">Часті питання (FAQ)</div>
+      <div id="faqList" class="topic-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="guide"><span>📚</span><span>Гід</span></button>
+    <button class="nav-btn" data-tab="news"><span>🆕</span><span>Що нового</span></button>
+    <button class="nav-btn" data-tab="faq"><span>❓</span><span>FAQ</span></button>
+  </nav>
+
+  <script>
+    const BOT_USERNAME = "ChatMixChatBot"; // Замініть на username вашого бота без @
+
+    const CATEGORIES = [
+      { id: "profile", emoji: "👤", name: "Анкета й профіль" },
+      { id: "search", emoji: "👀", name: "Пошук і пари" },
+      { id: "anon", emoji: "🕶", name: "Анонімний чат" },
+      { id: "board", emoji: "📢", name: "Дошка й реклама" },
+      { id: "economy", emoji: "💰", name: "Монети, квести й VIP" },
+      { id: "safety", emoji: "🛡", name: "Безпека й правила" }
+    ];
+
+    const TOPICS = [
+      // Анкета й профіль
+      {
+        id: "create-profile", cat: "profile", emoji: "📝", title: "Як створити або змінити анкету",
+        summary: "Покрокове заповнення профілю та точкове редагування без втрати інших даних.",
+        steps: [
+          "Натисни «📝 Заповнити / змінити анкету» в головному меню.",
+          "Якщо анкети ще немає — пройдеш повний цикл (стать, ім'я, дата народження, місто, біо, теми, фото, кружок, тест).",
+          "Якщо анкета вже є — відкриється меню редагування окремого поля або «🔄 Заповнити все заново»."
+        ],
+        tip: "Для сіл краще вказувати назву села і область (наприклад: с. Калинівка, Київська обл.)."
+      },
+      {
+        id: "photos", cat: "profile", emoji: "📸", title: "Фото профілю (1–3 шт.)",
+        summary: "Як додати кілька фото та яке з них використовується для перевірки обличчя.",
+        steps: [
+          "Надішли 1-ше фото з чітким обличчям — воно стане головним.",
+          "За бажанням додай ще до 2 фото (максимум 3).",
+          "У меню редагування можна оновити фото в будь-який момент."
+        ],
+        tip: "Перше фото має бути в нормальному освітленні, щоб збіг із кружком був вищим."
+      },
+      {
+        id: "face-verify", cat: "profile", emoji: "🎥", title: "Перевірка обличчя відеокружком",
+        summary: "Підтверджує, що за анкетою реальна людина, і додає значок «Підтверджене лице».",
+        steps: [
+          "На кроці перевірки запиши короткий відеокружок (video note).",
+          "Бот витягне кадр і порівняє обличчя з 1-м фото.",
+          "Можна також натиснути «⏭ Пропустити перевірку» та пройти пізніше."
+        ],
+        tip: "Знімай кружок у схожому освітленні, що й на головному фото."
+      },
+      {
+        id: "compat-quiz", cat: "profile", emoji: "🧩", title: "Тест сумісності (6 питань)",
+        summary: "Рахує відсоток збігу з іншими анкетами та співрозмовниками в анонімному чаті.",
+        steps: [
+          "Відповідай на питання про вечір, формат спілкування, ритм дня, гумор, темп і енергію.",
+          "У картках інших користувачів з'являється бейдж «🧩 Збіг: X%».",
+          "Пошук частково враховує сумісність при сортуванні анкет."
+        ],
+        tip: "Тест можна перепройти в будь-який момент через меню редагування анкети."
+      },
+      {
+        id: "location-access", cat: "profile", emoji: "📍", title: "Локація та доступ за запитом",
+        summary: "Приватна локація: ніхто не бачить її автоматично без твого дозволу.",
+        steps: [
+          "Додай геолокацію або текст місця в «📝 Заповнити / змінити анкету» → «📍 Локація».",
+          "Інші користувачі бачать кнопку «📍 Попросити локацію».",
+          "Ти сам(а) вирішуєш у «📍 Доступ до локації»: дозволити, відхилити чи забрати доступ."
+        ],
+        tip: "Доступ можна відкликати в один клік у будь-який момент."
+      },
+      {
+        id: "my-profile-controls", cat: "profile", emoji: "🙈", title: "Приховати анкету та тихий режим",
+        summary: "Керування видимістю, пушами, бустами та чорним списком у «👤 Моя анкета».",
+        steps: [
+          "«🙈 Приховати анкету» / «👁 Показати анкету» — тимчасово прибирає або повертає картку в пошук.",
+          "«🔕 Тихий режим» вимикає пуші про лайки та 24-год нагадування.",
+          "У картці також видно стрік, запас бустів, рейтинг і статус підписки."
+        ],
+        tip: "Навіть коли анкета прихована, ти можеш заходити в меню та перевіряти пари."
+      },
+      {
+        id: "undo-step", cat: "profile", emoji: "↩️", title: "Повернення на крок назад (Undo)",
+        summary: "Як виправити випадкове натискання під час заповнення або після збереження.",
+        steps: [
+          "Під час заповнення натискай «⬅️ Назад», щоб повернутися на попередній крок.",
+          "Після збереження анкети протягом 30 хвилин доступна кнопка «↩️ Повернутися й змінити останній вибір»."
+        ],
+        tip: "Зручно, якщо випадково пропустив поле або обрав не ту категорію."
+      },
+
+      // Пошук і пари
+      {
+        id: "browse-cards", cat: "search", emoji: "👀", title: "Як працює «Шукати анкети»",
+        summary: "Перегляд карток із пріоритетом для бустів та сумісності.",
+        steps: [
+          "«❤️ Лайк» — відправляє вподобання (при взаємності створюється пара).",
+          "«💬 Запитати» — дозволяє написати питання до анкети ще до лайку.",
+          "«👎 Далі» — перехід до наступної анкети; «⚠️ Поскаржитись» / «🚫 Заблокувати» — безпека."
+        ],
+        tip: "Коли анкети за поточними фільтрами закінчаться, можна скинути переглянуті й почати спочатку."
+      },
+      {
+        id: "search-filters", cat: "search", emoji: "⚙️", title: "Фільтр анкет (стать, вік, місто)",
+        summary: "Гнучке налаштування видачі перед пошуком.",
+        steps: [
+          "Відкрий «⚙️ Фільтр» → «👤 Фільтр анкет».",
+          "Обери одну або кілька категорій статі (або «🌍 Усі»).",
+          "Задай віковий діапазон (10–99) та місто чи скинь усе."
+        ],
+        tip: "Якщо в твоєму місті мало анкет, спробуй прибрати фільтр міста."
+      },
+      {
+        id: "likes-received", cat: "search", emoji: "💌", title: "Розділ «Мене лайкнули»",
+        summary: "Хто проявив інтерес до твоєї анкети та як відповісти.",
+        steps: [
+          "Відкрий «💌 Мене лайкнули» (лічильник показує кількість актуальних вподобань).",
+          "Лайкни у відповідь, постав запитання або заблокуй, якщо не цікаво."
+        ],
+        tip: "При взаємному лайку бот одразу надішле картку пари обом."
+      },
+      {
+        id: "my-matches", cat: "search", emoji: "💞", title: "Мої пари та швидкий старт чату",
+        summary: "Список взаємних збігів із готовою підказкою першого повідомлення.",
+        steps: [
+          "Відкрий «💞 Мої пари».",
+          "Натисни «✍️ Написати «Привіт, я з Chatmix»», щоб відкрити чат із готовим текстом.",
+          "За потреби можна видалити пару або запустити спільний вибір."
+        ],
+        tip: "Якщо не почати спілкування, через 24 год бот може надіслати м'яке нагадування (якщо не вимкнені пуші)."
+      },
+      {
+        id: "joint-activity", cat: "search", emoji: "🎲", title: "Спільний вибір із парою",
+        summary: "Знаходьте однакові ідеї для дозвілля без зайвих роздумів.",
+        steps: [
+          "Натисни «🎲 Спільний вибір» у картці пари або після розкриття анонімного чату.",
+          "Оберіть варіанти (ігри, фільм, меми, треки, прогулянка).",
+          "Коли обидва натиснете на однаковий пункт — бот підкаже збіг."
+        ],
+        tip: "Чудовий спосіб почати розмову, якщо не знаєш, що запропонувати."
+      },
+      {
+        id: "ask-questions", cat: "search", emoji: "💬", title: "Запитання до анкет і відповіді",
+        summary: "Міні-діалог ще до взаємного лайку.",
+        steps: [
+          "Натисни «💬 Запитати» на картці та напиши питання.",
+          "Власник анкети отримає сповіщення з кнопкою «↩️ Відповісти».",
+          "Після відповіді ти зможеш лайкнути анкету або гортати далі."
+        ],
+        tip: "Коротке питання по хобі чи іграх працює краще за сухе «привіт»."
+      },
+      {
+        id: "top-3", cat: "search", emoji: "🏆", title: "Рейтинг «Топ 3»",
+        summary: "Топ найпопулярніших відкритих анкет за кількістю вподобань.",
+        steps: [
+          "Відкрий «🏆 Топ 3» у головному меню.",
+          "Переглядай 1, 2 та 3 місце з урахуванням блокувань і прихованих анкет.",
+          "Можна одразу лайкнути або поставити запитання."
+        ],
+        tip: "Бусти допомагають частіше з'являтися в пошуку та набирати більше лайків."
+      },
+
+      // Анонімний чат
+      {
+        id: "anon-modes", cat: "anon", emoji: "🎭", title: "Режими анонімного чату",
+        summary: "4 формати спілкування під різний настрій.",
+        steps: [
+          "⚔️ Епічний — пригоди, вибори та фантазії.",
+          "✨ Яскравий — легкий вайб, меми, історії.",
+          "🌊 Глибокий — відверті розмови та сенси.",
+          "🔥 Флірт 18+ — доступний лише з 18 років і після підтвердження віку."
+        ],
+        tip: "Підбір у черзі враховує обраний режим та фільтри чату."
+      },
+      {
+        id: "anon-filters", cat: "anon", emoji: "🎛", title: "Фільтр анонімного чату",
+        summary: "Окремі налаштування статі, віку та міста для рандомних діалогів.",
+        steps: [
+          "Зайди в «⚙️ Фільтр» → «🕶 Фільтр анонімного чату».",
+          "Налаштуй пол, діапазон віку та місто або скинь фільтр."
+        ],
+        tip: "Чим жорсткіші фільтри, тим довшим може бути пошук у черзі."
+      },
+      {
+        id: "anon-rules", cat: "anon", emoji: "⏱", title: "Як проходить діалог (10 хв і черга)",
+        summary: "Анонімність, питання-підказки та формати повідомлень.",
+        steps: [
+          "Імена, фото та профілі під час чату приховані.",
+          "Доступні тексти, фото, голосові, стікери, гіфки та відеокружки.",
+          "Діалог триває до 10 хвилин; питання допомагають розговоритися."
+        ],
+        tip: "Кнопка «🚪 Завершити діалог» виводить у меню з коротким підсумком."
+      },
+      {
+        id: "anon-reveal", cat: "anon", emoji: "🔓", title: "Розкриття анкет (достроково або після таймера)",
+        summary: "Профілі відкриваються лише за взаємною згодою.",
+        steps: [
+          "Натисни «🔓 Розкрити анкети зараз», щоб запропонувати відкритися достроково.",
+          "Або дочекайся завершення 10 хвилин і натисни «👀 Показати анкети».",
+          "Якщо обидва згодні — побачите анкети одне одного."
+        ],
+        tip: "Після розкриття можна лайкнути анкету або почати спільний вибір."
+      },
+
+      // Дошка й реклама
+      {
+        id: "board-categories", cat: "board", emoji: "🗂", title: "Категорії та вайб оголошень",
+        summary: "Пошук компанії, групи/канали та реклама з настроєм.",
+        steps: [
+          "Категорії: «💬 Пошук спілкування», «👥 Групи / канали», «📣 Реклама».",
+          "Можна додати статус вайбу (наприклад, тімейт зараз або прогулянка)."
+        ],
+        tip: "Вказуй конкретну мету в заголовку — так швидше знайдуться люди."
+      },
+      {
+        id: "board-publish", cat: "board", emoji: "➕", title: "Як опублікувати оголошення",
+        summary: "Заголовок, опис, до 2 медіа та посилання.",
+        steps: [
+          "Зайди в «📢 Спілкування, групи та реклама» → «➕ Опублікувати оголошення».",
+          "Обери категорію, вайб, заголовок і опис.",
+          "Додай до 2 фото/відео та посилання (https://, t.me/ або @username)."
+        ],
+        tip: "Свої пости можна переглядати та видаляти в «🗂 Мої оголошення»."
+      },
+      {
+        id: "board-matching", cat: "board", emoji: "🎯", title: "Фільтр оголошень і «Підібрати для мене»",
+        summary: "Підбір постів за ключовими словами, містом, датою та інтересами профілю.",
+        steps: [
+          "Відкрий «🎯 Підібрати оголошення» або фільтр оголошень у «⚙️ Фільтр».",
+          "Задай категорії, вайб, ключові слова, місто або «Тільки сьогодні».",
+          "«🎯 Підібрати для мене» оцінює збіг із твоєю анкетою."
+        ],
+        tip: "Заповнені хобі й теми в анкеті покращують персональний підбір."
+      },
+
+      // Монети, квести й VIP
+      {
+        id: "wallet", cat: "economy", emoji: "💰", title: "Гаманець і баланс монет",
+        summary: "Де зберігаються монети та на що їх можна витратити.",
+        steps: [
+          "Відкрий «💰 Гаманець», щоб побачити баланс, бусти та статус підписки.",
+          "Монети можна витрачати на бусти анкети або річну підписку."
+        ],
+        tip: "З активною підпискою всі нагороди монетами множаться на ×2."
+      },
+      {
+        id: "daily-quests", cat: "economy", emoji: "🎯", title: "Щоденні квести",
+        summary: "3 завдання щодня з нагородою та ручним отриманням.",
+        steps: [
+          "Квести оновлюються щодня о 00:00 (наприклад: перегляди, лайки, відгуки, запитання, анонімний чат).",
+          "Після виконання зайди в «🎯 Квести» і натисни кнопку «🎁 Забрати»."
+        ],
+        tip: "Деякі квести (як-от розмова з парою) з'являються, коли в тебе є пара."
+      },
+      {
+        id: "boosts", cat: "economy", emoji: "🚀", title: "Буст анкети",
+        summary: "Піднімає анкету вище у видачі пошуку.",
+        steps: [
+          "Отримуй безкоштовні бусти за стрік активності (кожні 3 дні).",
+          "Купуй бусти в гаманці (15 монет за 1 год) або користуйся щоденним бустом підписки (2 год)."
+        ],
+        tip: "Якщо буст уже активний, куплений запас можна активувати пізніше в «👤 Моя анкета»."
+      },
+      {
+        id: "pair-streaks", cat: "economy", emoji: "💬", title: "Серія розмов із парою",
+        summary: "Щоденні питання дня для взаємних пар і рубежі нагород.",
+        steps: [
+          "Відкрий «💬 Серія розмов» та обери пару.",
+          "Відповідайте на питання дня обидва — серія зростатиме.",
+          "На рубежах (від 10 до 100 000 днів) нараховуються монети."
+        ],
+        tip: "Якщо один із пари відповів, інший отримає запрошення відповісти."
+      },
+      {
+        id: "subscription", cat: "economy", emoji: "💎", title: "Підписка ChatMix (Stars або монети)",
+        summary: "Візуальне оформлення, ×2 монети, щоденний буст і доступ до Нотаток.",
+        steps: [
+          "Оплата зірками Telegram (10 ⭐ на 30 днів) або монетами (20 000 на 365 днів).",
+          "Дає 👑 біля імені, стильний шрифт і рамку профілю, ×2 нагороди та щоденний буст на 2 год."
+        ],
+        tip: "Підписку можна продовжувати — термін додасться до поточного."
+      },
+      {
+        id: "notes-stats", cat: "economy", emoji: "📊", title: "Нотатки (особиста статистика)",
+        summary: "Аналітика твоєї активності, переглядів анкети, анонімного чату та серій.",
+        steps: [
+          "Відкрий «📊 Нотатки» у меню або гаманці.",
+          "Переглядай перегляди, лайки, пропуски, запитання, блокування та час у чатах."
+        ],
+        tip: "Розділ доступний для користувачів з активною підпискою."
+      },
+
+      // Безпека й правила
+      {
+        id: "reviews", cat: "safety", emoji: "⭐", title: "Відгуки та оцінки (1–5)",
+        summary: "Репутація користувачів на основі одноразових відгуків.",
+        steps: [
+          "Натисни «⭐ Оцінити / відгук» у картці та обери оцінку від 1 до 5.",
+          "Додай текст (до 500 символів) або пропусти текст.",
+          "Один автор може залишити лише один відгук конкретному користувачу."
+        ],
+        tip: "Свої відгуки можна переглянути в «📝 Відгуки про мене»."
+      },
+      {
+        id: "reports-blacklist", cat: "safety", emoji: "🚫", title: "Скарги та чорний список",
+        summary: "Захист від спаму, небажаного контенту та повторних зустрічей у видачі.",
+        steps: [
+          "«🚫 Заблокувати» приховує анкети й пари між вами назавжди (до розблокування).",
+          "Після досягнення порогу скарг анкета або оголошення тимчасово приховуються.",
+          "Керувати списком можна в «👤 Моя анкета» → «🚫 Чорний список»."
+        ],
+        tip: "Блокування також прибирає користувача з активних списків лайків і пар."
+      },
+      {
+        id: "inactivity", cat: "safety", emoji: "⏳", title: "Правила неактивності анкети",
+        summary: "Автоприховування, нагадування та очищення старих профілів.",
+        steps: [
+          "Через 4 дні без активності анкета стає невидимою в пошуку й повертається при вході.",
+          "Через 90 днів бот надсилає вибір: залишити чи видалити анкету.",
+          "Через 120 днів без відповіді анкета видаляється автоматично."
+        ],
+        tip: "Достатньо зайти в бота або натиснути кнопку, щоб оновити активність."
+      }
+    ];
+
+    const NEWS = [
+      {
+        date: "Грудень 2026",
+        title: "Mini App інструкція + швидкий перехід у @ChatMixChatBot",
+        body: "Зібрали всі розділи в інтерактивному гіді з пошуком, покроковими підказками та миттєвим запуском бота."
+      },
+      {
+        date: "Оновлення анкети",
+        title: "Перевірка відеокружком, сумісність та Undo",
+        body: "Додали підтвердження обличчя, 6 питань сумісності та повернення на крок назад після збереження."
+      },
+      {
+        date: "Економіка й пари",
+        title: "Щоденні квести, підписка ×2, Нотатки та серії розмов",
+        body: "Оновлення о 00:00, нагороди за серії розмов, 2-годинний буст і детальна статистика для підписників."
+      }
+    ];
+
+    const FAQ = [
+      {
+        q: "Чому в «Щоденних квестах» написано ×2?",
+        a: "Якщо у тебе активна підписка, базові нагороди монетами автоматично подвоюються."
+      },
+      {
+        q: "Чи бачать інші мою локацію одразу?",
+        a: "Ні. Доступ надається лише після твого підтвердження запиту."
+      },
+      {
+        q: "Чи можу я змінити відгук, який уже написав?",
+        a: "Ні, кожен користувач може залишити лише один відгук конкретній людині."
+      },
+      {
+        q: "Чому не знаходить співрозмовника в анонімному чаті?",
+        a: "Можливо, зараз мало людей у твоєму режимі або задані занадто вузькі фільтри (вік/місто/стать)."
+      }
+    ];
+
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    let activeCategory = "all";
+    let currentView = "home"; // home | category | search | detail
+    let lastCategoryId = null;
+
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const categoryChips = document.getElementById("categoryChips");
+    const categoryGrid = document.getElementById("categoryGrid");
+    const allTopicsList = document.getElementById("allTopicsList");
+    const totalTopicsCount = document.getElementById("totalTopicsCount");
+    const categoryTopicsView = document.getElementById("categoryTopicsView");
+    const categoryTopicsTitle = document.getElementById("categoryTopicsTitle");
+    const categoryTopicsList = document.getElementById("categoryTopicsList");
+    const searchResultsView = document.getElementById("searchResultsView");
+    const searchResultsList = document.getElementById("searchResultsList");
+    const detailView = document.getElementById("detailView");
+    const detailCard = document.getElementById("detailCard");
+    const homeSections = document.getElementById("homeSections");
+
+    function getCategoryName(catId) {
+      const c = CATEGORIES.find(x => x.id === catId);
+      return c ? `${c.emoji} ${c.name}` : "";
+    }
+
+    function renderTopicItem(topic) {
+      const btn = document.createElement("button");
+      btn.className = "topic-item";
+      btn.innerHTML = `
+        <div class="topic-left">
+          <span class="topic-emoji">${topic.emoji}</span>
+          <div>
+            <p class="topic-title">${topic.title}</p>
+            <div class="topic-tag">${getCategoryName(topic.cat)}</div>
+          </div>
+        </div>
+        <span class="arrow">›</span>
+      `;
+      btn.onclick = () => openDetail(topic.id);
+      return btn;
+    }
+
+    function renderChips() {
+      categoryChips.innerHTML = "";
+      const allChip = document.createElement("button");
+      allChip.className = `chip ${activeCategory === "all" ? "active" : ""}`;
+      allChip.textContent = "Усі";
+      allChip.onclick = () => {
+        activeCategory = "all";
+        renderChips();
+        showHome();
+      };
+      categoryChips.appendChild(allChip);
+
+      CATEGORIES.forEach(cat => {
+        const chip = document.createElement("button");
+        chip.className = `chip ${activeCategory === cat.id ? "active" : ""}`;
+        chip.textContent = `${cat.emoji} ${cat.name}`;
+        chip.onclick = () => {
+          activeCategory = cat.id;
+          renderChips();
+          openCategory(cat.id);
+        };
+        categoryChips.appendChild(chip);
+      });
+    }
+
+    function renderHome() {
+      categoryGrid.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const count = TOPICS.filter(t => t.cat === cat.id).length;
+        const card = document.createElement("button");
+        card.className = "cat-card";
+        card.innerHTML = `
+          <span class="cat-emoji">${cat.emoji}</span>
+          <p class="cat-name">${cat.name}</p>
+          <span class="cat-count">${count} варіантів</span>
+        `;
+        card.onclick = () => {
+          activeCategory = cat.id;
+          renderChips();
+          openCategory(cat.id);
+        };
+        categoryGrid.appendChild(card);
+      });
+
+      totalTopicsCount.textContent = TOPICS.length;
+      allTopicsList.innerHTML = "";
+      TOPICS.forEach(t => allTopicsList.appendChild(renderTopicItem(t)));
+    }
+
+    function hideGuideSubViews() {
+      homeSections.classList.add("hidden");
+      categoryTopicsView.classList.add("hidden");
+      searchResultsView.classList.add("hidden");
+      detailView.classList.add("hidden");
+    }
+
+    function showHome() {
+      currentView = "home";
+      hideGuideSubViews();
+      homeSections.classList.remove("hidden");
+    }
+
+    function openCategory(catId) {
+      const cat = CATEGORIES.find(c => c.id === catId);
+      if (!cat) return;
+      lastCategoryId = catId;
+      currentView = "category";
+      hideGuideSubViews();
+      categoryTopicsView.classList.remove("hidden");
+      categoryTopicsTitle.textContent = `${cat.emoji} ${cat.name}`;
+      categoryTopicsList.innerHTML = "";
+      TOPICS.filter(t => t.cat === catId).forEach(t => {
+        categoryTopicsList.appendChild(renderTopicItem(t));
+      });
+    }
+
+    function openDetail(topicId) {
+      const topic = TOPICS.find(t => t.id === topicId);
+      if (!topic) return;
+      currentView = "detail";
+      hideGuideSubViews();
+      detailView.classList.remove("hidden");
+
+      const stepsHtml = topic.steps.map(s => `<li>${s}</li>`).join("");
+      detailCard.innerHTML = `
+        <div class="topic-tag" style="margin-bottom:6px;">${getCategoryName(topic.cat)}</div>
+        <h2 class="detail-title">${topic.emoji} ${topic.title}</h2>
+        <p class="detail-summary">${topic.summary}</p>
+        <ol class="steps-list">${stepsHtml}</ol>
+        <div class="tip-box">💡 <strong>Порада:</strong> ${topic.tip}</div>
+        <button class="cta-btn" id="openBotBtn">Відкрити ChatMix у Telegram</button>
+      `;
+      document.getElementById("openBotBtn").onclick = () => {
+        const url = `https://t.me/${BOT_USERNAME}`;
+        if (tg && tg.openTelegramLink) {
+          tg.openTelegramLink(url);
+        } else {
+          window.open(url, "_blank");
+        }
+      };
+    }
+
+    function handleSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle("visible", q.length > 0);
+      if (!q) {
+        if (currentView === "search") showHome();
+        return;
+      }
+      currentView = "search";
+      hideGuideSubViews();
+      searchResultsView.classList.remove("hidden");
+      const matches = TOPICS.filter(t => {
+        const hay = `${t.title} ${t.summary} ${t.tip} ${t.steps.join(" ")} ${getCategoryName(t.cat)}`.toLowerCase();
+        return hay.includes(q);
+      });
+      searchResultsList.innerHTML = "";
+      if (!matches.length) {
+        searchResultsList.innerHTML = `<div class="empty-state">Нічого не знайдено за запитом «${searchInput.value}».</div>`;
+        return;
+      }
+      matches.forEach(t => searchResultsList.appendChild(renderTopicItem(t)));
+    }
+
+    function renderNews() {
+      const newsList = document.getElementById("newsList");
+      newsList.innerHTML = NEWS.map(n => `
+        <div class="news-card">
+          <div class="news-date">${n.date}</div>
+          <h3 class="news-title">${n.title}</h3>
+          <p class="news-body">${n.body}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderFaq() {
+      const faqList = document.getElementById("faqList");
+      faqList.innerHTML = FAQ.map(item => `
+        <div class="news-card">
+          <h3 class="news-title">❓ ${item.q}</h3>
+          <p class="news-body">${item.a}</p>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("backToCategoriesBtn").onclick = () => {
+      activeCategory = "all";
+      renderChips();
+      showHome();
+    };
+
+    document.getElementById("backFromDetailBtn").onclick = () => {
+      if (lastCategoryId) {
+        openCategory(lastCategoryId);
+      } else {
+        showHome();
+      }
+    };
+
+    searchInput.addEventListener("input", handleSearch);
+    searchClear.onclick = () => {
+      searchInput.value = "";
+      handleSearch();
+    };
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("viewGuide").classList.toggle("hidden", tab !== "guide");
+        document.getElementById("viewNews").classList.toggle("hidden", tab !== "news");
+        document.getElementById("viewFaq").classList.toggle("hidden", tab !== "faq");
+      };
+    });
+
+    renderChips();
+    renderHome();
+    renderNews();
+    renderFaq();
+  </script>
+</body>
+</html>
